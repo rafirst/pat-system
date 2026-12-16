@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
+
+/* Toyota Type: file font diletakkan di public/fonts/ (lihat SETUP.md) */
+@font-face {
+    font-family: 'Toyota Type';
+    src: url('/fonts/ToyotaType-Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Toyota Type';
+    src: url('/fonts/ToyotaType-Book.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Toyota Type';
+    src: url('/fonts/ToyotaType-Regular.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Toyota Type';
+    src: url('/fonts/ToyotaType-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: 'Toyota Type', ui-sans-serif, system-ui, sans-serif;
+    --color-toyota: #eb0a1e;
+    --color-toyota-dark: #c40818;
+}
+
+:root {
+    --font-sans: 'Toyota Type', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-neutral-300 bg-white px-3.5 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply border-toyota bg-toyota text-white hover:bg-toyota-dark;
+    }
+    .btn-danger {
+        @apply border-red-300 text-red-700 hover:bg-red-50;
+    }
+    .btn-sm {
+        @apply px-2.5 py-1 text-xs;
+    }
+    .input {
+        @apply w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-toyota focus:outline-none focus:ring-1 focus:ring-toyota disabled:bg-neutral-100;
+    }
+    .label {
+        @apply mb-1 block text-sm font-medium text-neutral-700;
+    }
+    .card {
+        @apply rounded-lg border border-neutral-200 bg-white p-4 shadow-sm sm:p-5;
+    }
+    .table-wrap {
+        @apply overflow-x-auto rounded-lg border border-neutral-200 bg-white;
+    }
+    .tbl {
+        @apply w-full text-left text-sm;
+    }
+    .tbl th {
+        @apply whitespace-nowrap border-b border-neutral-200 bg-neutral-50 px-3 py-2 text-xs font-medium uppercase tracking-wide text-neutral-600;
+    }
+    .tbl td {
+        @apply border-b border-neutral-100 px-3 py-2 align-middle;
+    }
+    .badge {
+        @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-medium;
+    }
+}

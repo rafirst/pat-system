@@ -1,0 +1,5 @@
+Letakkan 4 file font Toyota Type di folder ini (nama harus persis):
+  ToyotaType-Light.otf
+  ToyotaType-Book.ttf
+  ToyotaType-Regular.otf
+  ToyotaType-Bold.otf
