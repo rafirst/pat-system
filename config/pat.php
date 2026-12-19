@@ -20,9 +20,10 @@ return [
 
     // batas bawah, tanpa celah antar grade
     'grades' => [
-        ['grade' => 'A', 'min_score' => 91, 'kenaikan_persen' => 9, 'keterangan' => 'Sangat Baik - Kenaikan Gaji 9%'],
+        ['grade' => 'A+', 'min_score' => 100, 'kenaikan_persen' => 9, 'keterangan' => 'Istimewa - Kenaikan Gaji 9%'],
+        ['grade' => 'A', 'min_score' => 90, 'kenaikan_persen' => 8, 'keterangan' => 'Sangat Baik - Kenaikan Gaji 8%'],
         ['grade' => 'B', 'min_score' => 80, 'kenaikan_persen' => 7, 'keterangan' => 'Baik - Kenaikan Gaji 7%'],
-        ['grade' => 'C', 'min_score' => 60, 'kenaikan_persen' => 4, 'keterangan' => 'Cukup - Kenaikan Gaji 4% & Pembinaan Melalui Training'],
+        ['grade' => 'C', 'min_score' => 70, 'kenaikan_persen' => 5, 'keterangan' => 'Cukup - Kenaikan Gaji 5% & Pembinaan Melalui Training'],
         ['grade' => 'D', 'min_score' => 0, 'kenaikan_persen' => 0, 'keterangan' => 'Kurang - Tidak ada kenaikan Gaji & Pembinaan Melalui Training'],
     ],
 

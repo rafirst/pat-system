@@ -53,6 +53,7 @@ class DashboardTest extends TestCase
             ->assertSee('Total Karyawan')
             ->assertSee('Karyawan aktif')
             ->assertSee('Lihat hasil')
+            ->assertDontSee('Kirim pengingat sekarang')
             ->assertDontSee('Akses cepat administrasi')
             ->assertDontSee('Manajemen Pengguna')
             ->assertDontSee('Data Karyawan')

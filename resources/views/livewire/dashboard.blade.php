@@ -172,14 +172,6 @@
         @endforeach
     </section>
 
-    @if ($user->canManageHr() && $period && $period->isOpen())
-        <div class="flex justify-end">
-            <button type="button" wire:click="remind" wire:loading.attr="disabled" class="btn btn-primary rounded-lg px-4">
-                Kirim pengingat sekarang
-            </button>
-        </div>
-    @endif
-
     @if ($user->isHead() || $user->isDirector())
         @if ($headWithoutEmployee)
             <div class="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-800">

@@ -7,7 +7,7 @@ namespace App\Domain\Pat;
 use InvalidArgumentException;
 
 /**
- * Kuota grade tertinggi (A) per atasan.
+ * Kuota grade tertinggi (A+) per atasan.
  */
 final class QuotaCalculator
 {

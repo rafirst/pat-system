@@ -62,8 +62,8 @@ class PeriodIndex extends Component
         }
 
         $message = "Periode dibuka untuk {$info['karyawan']} karyawan; {$info['email']} email pemberitahuan diantrikan.";
-        if ($info['tanpa_hrd'] > 0) {
-            $message .= " Perhatian: {$info['tanpa_hrd']} karyawan belum punya data HRD (dianggap tanpa pelanggaran).";
+        if ($info['karyawan'] > 0) {
+            $message .= " Penilaian HR dan masing-masing Head diperlukan untuk {$info['karyawan']} karyawan.";
         }
         if ($info['atasan_tanpa_akun'] > 0) {
             $message .= " Perhatian: {$info['atasan_tanpa_akun']} atasan belum punya akun.";

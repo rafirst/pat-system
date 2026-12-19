@@ -77,7 +77,7 @@ class PeriodIndexTest extends TestCase
         ]);
     }
 
-    public function test_ready_draft_period_can_be_opened_from_index(): void
+    public function test_opening_ready_period_requests_hr_and_head_assessments(): void
     {
         $hr = User::factory()->create([
             'role' => User::ROLE_HR,
@@ -107,7 +107,7 @@ class PeriodIndexTest extends TestCase
             ->call('openPeriod', $period->id)
             ->assertSet(
                 'ok',
-                'Periode dibuka untuk 1 karyawan; 0 email pemberitahuan diantrikan. Perhatian: 1 karyawan belum punya data HRD (dianggap tanpa pelanggaran).',
+                'Periode dibuka untuk 1 karyawan; 0 email pemberitahuan diantrikan. Penilaian HR dan masing-masing Head diperlukan untuk 1 karyawan.',
             )
             ->assertDontSee('Buka periode')
             ->assertDontSee(route('hr.periods.edit', $period->id), false);

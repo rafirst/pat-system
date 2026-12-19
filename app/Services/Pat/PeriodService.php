@@ -35,17 +35,7 @@ class PeriodService
                 'mode_pembulatan' => QuotaCalculator::CEIL,
             ]);
 
-            $grades = $prev && $prev->grades->isNotEmpty()
-                ? $prev->grades->map->only(['grade', 'min_score', 'kenaikan_persen', 'keterangan'])->all()
-                : config('pat.grades');
-            $defaultGrades = collect(config('pat.grades'))->keyBy('grade');
-            foreach ($grades as $g) {
-                if (in_array($g['grade'], ['A', 'B'], true) && $defaultGrades->has($g['grade'])) {
-                    $defaultGrade = $defaultGrades->get($g['grade']);
-                    $g['kenaikan_persen'] = $defaultGrade['kenaikan_persen'];
-                    $g['keterangan'] = $defaultGrade['keterangan'];
-                }
-
+            foreach (config('pat.grades') as $g) {
                 $period->grades()->create($g);
             }
 

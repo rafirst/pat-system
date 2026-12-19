@@ -20,7 +20,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (str_contains(request()->getHost(), 'pinggy')) {
+        if (str_contains(request()->getHost(), 'devtunnels.ms') || str_contains(request()->getHost(), 'pinggy')) {
+            URL::forceRootUrl(request()->getSchemeAndHttpHost());
             URL::forceScheme('https');
         }
     }

@@ -66,11 +66,17 @@ class PeriodServiceTest extends TestCase
         $this->assertSame(30.0, $newPeriod->bobot_hrd);
         $this->assertSame(70.0, $newPeriod->bobot_atasan);
         $this->assertSame(QuotaCalculator::CEIL, $newPeriod->mode_pembulatan);
-        $this->assertSame(9.0, $grades['A']->kenaikan_persen);
+        $this->assertSame(100.0, $grades['A+']->min_score);
+        $this->assertSame(9.0, $grades['A+']->kenaikan_persen);
+        $this->assertSame(90.0, $grades['A']->min_score);
+        $this->assertSame(8.0, $grades['A']->kenaikan_persen);
+        $this->assertSame(80.0, $grades['B']->min_score);
         $this->assertSame(7.0, $grades['B']->kenaikan_persen);
-        $this->assertSame(4.0, $grades['C']->kenaikan_persen);
+        $this->assertSame(70.0, $grades['C']->min_score);
+        $this->assertSame(5.0, $grades['C']->kenaikan_persen);
         $this->assertSame(0.0, $grades['D']->kenaikan_persen);
-        $this->assertSame('Sangat Baik - Kenaikan Gaji 9%', $grades['A']->keterangan);
+        $this->assertSame('Istimewa - Kenaikan Gaji 9%', $grades['A+']->keterangan);
+        $this->assertSame('Sangat Baik - Kenaikan Gaji 8%', $grades['A']->keterangan);
         $this->assertSame('Baik - Kenaikan Gaji 7%', $grades['B']->keterangan);
         $this->assertDatabaseMissing('period_criteria', [
             'period_id' => $newPeriod->id,

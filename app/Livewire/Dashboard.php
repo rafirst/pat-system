@@ -7,7 +7,6 @@ use App\Models\Employee;
 use App\Models\Period;
 use App\Models\User;
 use App\Services\Pat\EvaluatorProgressService;
-use App\Services\Pat\NotificationService;
 use App\Services\Pat\PeriodService;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Attributes\Layout;
@@ -31,20 +30,6 @@ class Dashboard extends Component
         if ($period = Period::open()->first()) {
             $periodService->syncOpenPeriodRoster($period);
         }
-    }
-
-    public function remind(NotificationService $notifier): void
-    {
-        abort_unless(auth()->user()->canManageHr(), 403);
-
-        $period = Period::open()->first();
-        if (! $period) {
-            $this->fail('Tidak ada periode yang sedang berjalan.');
-
-            return;
-        }
-
-        $this->success($notifier->notifyEvaluators($period, NotificationService::PENGINGAT).' pengingat diantrikan.');
     }
 
     public function render()

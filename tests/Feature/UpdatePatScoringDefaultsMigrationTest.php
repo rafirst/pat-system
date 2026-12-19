@@ -39,6 +39,34 @@ class UpdatePatScoringDefaultsMigrationTest extends TestCase
         $this->assertSame(8.0, $closedGrades['A']->kenaikan_persen);
     }
 
+    public function test_grade_recalibration_migration_updates_active_periods_and_adds_aplus(): void
+    {
+        $draftPeriod = $this->createLegacyPeriod(2027, Period::DRAFT);
+        $openPeriod = $this->createLegacyPeriod(2028, Period::OPEN);
+        $closedPeriod = $this->createLegacyPeriod(2026, Period::CLOSED);
+
+        $migration = require database_path('migrations/2026_12_19_021259_update_pat_grade_ranges_and_rates.php');
+        $migration->up();
+
+        foreach ([$draftPeriod, $openPeriod] as $period) {
+            $grades = PeriodGrade::where('period_id', $period->id)->get()->keyBy('grade');
+
+            $this->assertSame(100.0, $grades['A+']->min_score);
+            $this->assertSame(9.0, $grades['A+']->kenaikan_persen);
+            $this->assertSame(90.0, $grades['A']->min_score);
+            $this->assertSame(8.0, $grades['A']->kenaikan_persen);
+            $this->assertSame(80.0, $grades['B']->min_score);
+            $this->assertSame(7.0, $grades['B']->kenaikan_persen);
+            $this->assertSame(70.0, $grades['C']->min_score);
+            $this->assertSame(5.0, $grades['C']->kenaikan_persen);
+            $this->assertSame(0.0, $grades['D']->min_score);
+            $this->assertSame(0.0, $grades['D']->kenaikan_persen);
+        }
+
+        $closedGrades = PeriodGrade::where('period_id', $closedPeriod->id)->get()->keyBy('grade');
+        $this->assertFalse($closedGrades->has('A+'));
+    }
+
     private function createLegacyPeriod(int $year, string $status): Period
     {
         $period = Period::create([
